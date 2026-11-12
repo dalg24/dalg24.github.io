@@ -11,15 +11,21 @@ redirect_from:
 
 Work experience
 ======
-* Summer 2026: Computational Scientist
+* 2026–present: Computational Scientist
   * Los Alamos National Laboratory
-* Spring 2014: Computational Scientist
+* 2014–2026: Computational Scientist
   * Oak Ridge National Laboratory
   
+Service and leadership
+======
+* Contributor to the [ISO C++ standards committee (WG21)](https://isocpp.org/std/the-committee) since 2018. Co-author of [`std::mdspan`]({{ base_path }}/wg21/p0009) (C++23) and the [`std::linalg` BLAS interface]({{ base_path }}/wg21/p1673) (C++26).
+* [High Performance Software Foundation (HPSF)](https://hpsf.io/about/): Governing Board member and elected Chair of the Technical Advisory Council.
+* Led the development and launch of the [CppCon Scientific Computing Track](https://cppcon.org/scientific-computing-track/), serving as Chair since 2022.
+
 Skills
 ======
 * Computer Programming
-  * C++: expert, ISO C++ standards committee member since 2018
+  * C++: expert
 * Software Development
   * 15 years of contribution to open-source software for science
 * Languages
@@ -43,8 +49,3 @@ Talks
   <ul>{% for post in site.talks reversed %}
     {% include archive-single-talk-cv.html  %}
   {% endfor %}</ul>
-  
-Service and leadership
-======
-* Led the development and launch of the [CppCon Scientific Computing Track](https://cppcon.org/scientific-computing-track/), serving as Chair since 2022.
-* [High Performance Software Foundation (HPSF)](https://hpsf.io/about/) Governing Board: Technical Advisory Council representative.
