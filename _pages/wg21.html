@@ -5,12 +5,51 @@ permalink: /wg21/
 author_profile: true
 ---
 
-{% if site.talkmap_link == true %}
+<style>
+  .wg21-list { list-style: none; margin: 0 0 1.5em; padding: 0; }
+  .wg21-list > li { padding: .6em 0; border-bottom: 1px solid #eee; }
+  .wg21-num { font-weight: bold; }
+  .wg21-status { font-size: .75em; background: #e6f4ea; color: #1e6b34; border-radius: 3px; padding: 1px 6px; margin-left: .4em; white-space: nowrap; }
+  .wg21-summary { display: block; color: #555; }
+  .wg21-revisions { list-style: none; display: inline; padding: 0; margin: 0; }
+  .wg21-revisions li { display: inline; margin-right: .6em; }
+  .wg21-date { color: #888; font-size: .8em; }
+  details.wg21-rev summary { cursor: pointer; font-size: .85em; color: #777; }
+</style>
 
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
+<p>
+I contribute to <a href="https://isocpp.org/std/the-committee">WG21</a>, the ISO C++ standards committee,
+to bring the needs of scientific computing and high-performance computing to standard C++.
+My work, much of it informed by experience with <a href="https://github.com/kokkos/kokkos">Kokkos</a>,
+focuses on multidimensional arrays (<code>mdspan</code>) and their ecosystem, linear algebra,
+numerics, and atomics: the building blocks that simulation codes rely on to run portably and efficiently
+on CPUs and GPUs.
+Papers below are grouped by topic; the number links to the latest revision
+(via <a href="https://wg21.link">wg21.link</a>), and each entry lists every revision.
+</p>
 
+{% assign papers = site.wg21 | sort: "number" %}
+{% assign groups = "mdspan,linalg,numerics,atomics,other" | split: "," %}
+{% assign titles = "mdspan and multidimensional arrays|Linear algebra|Numerics|Atomics|Other" | split: "|" %}
+
+{% for g in groups %}
+{% assign gpapers = papers | where: "group", g %}
+{% if gpapers.size > 0 %}
+<h2>{{ titles[forloop.index0] }}</h2>
+<ul class="wg21-list">
+  {% for p in gpapers %}
+  {% assign latest = p.revisions | first %}
+  <li>
+    <span class="wg21-num"><a href="https://wg21.link/{{ p.number | downcase }}">{{ p.number }}</a></span>
+    {{ p.title | remove_first: p.number | remove_first: ": " | markdownify | remove: "<p>" | remove: "</p>" }}
+    {% if p.status %}<span class="wg21-status">{{ p.status }}</span>{% endif %}
+    <span class="wg21-summary">{{ p.summary }}</span>
+    <details class="wg21-rev">
+      <summary>{{ p.revisions.size }} revision{% if p.revisions.size != 1 %}s{% endif %}, latest {{ latest.date }}</summary>
+      {% include wg21-revisions.html paper=p %}
+    </details>
+  </li>
+  {% endfor %}
+</ul>
 {% endif %}
-
-{% for post in site.wg21 reversed %}
-  {% include archive-single-talk.html %}
 {% endfor %}

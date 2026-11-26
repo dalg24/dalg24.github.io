@@ -1,0 +1,6 @@
+{% assign revs = include.paper.revisions %}
+<ul class="wg21-revisions">
+{% for r in revs %}
+  <li><a href="{{ r.url }}">r{{ r.rev }}</a> <span class="wg21-date">{{ r.date }}</span></li>
+{% endfor %}
+</ul>

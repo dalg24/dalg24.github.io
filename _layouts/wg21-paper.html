@@ -1,0 +1,12 @@
+---
+layout: single
+author_profile: true
+share: false
+---
+
+<p>{{ page.summary }}</p>
+{% if page.status %}<p><strong>Status:</strong> {{ page.status }}</p>{% endif %}
+<p>Latest: <a href="https://wg21.link/{{ page.number | downcase }}">{{ page.number }}</a></p>
+<h3>Revisions</h3>
+{% include wg21-revisions.html paper=page %}
+<p><a href="{{ '/wg21/' | relative_url }}">&larr; All WG21 papers</a></p>
